@@ -1341,11 +1341,13 @@ button:focus-visible {
     animation: carve-numeral 450ms var(--motion-ease-out) var(--carve-delay, 0ms) both;
   }
 
+  .has-motion .log-list { --axis-step: 340ms; }
   .has-motion .log-list:not(.axis-finished) .log-entry { border-left-color: transparent; }
   .has-motion .log-list:not(.axis-finished) .log-marker { opacity: 0; }
 
-  .log-list > li:nth-last-child(3) { --axis-delay: 460ms; }
-  .log-list > li:nth-last-child(4) { --axis-delay: 920ms; }
+  .log-list > li:nth-last-child(3) { --axis-delay: var(--axis-step); }
+  .log-list > li:nth-last-child(4) { --axis-delay: calc(2 * var(--axis-step)); }
+  .log-list > li:nth-last-child(5) { --axis-delay: calc(3 * var(--axis-step)); }
 
   .has-motion .log-list.is-revealed:not(.axis-finished) > li:not(.log-ground) .log-entry::before {
     content: "";
@@ -1353,7 +1355,7 @@ button:focus-visible {
     inset-block: 0;
     left: -1px;
     border-left: var(--rule);
-    animation: lay-course 460ms var(--motion-ease-out) var(--axis-delay, 0ms) both;
+    animation: lay-course var(--axis-step) var(--motion-ease-out) var(--axis-delay, 0ms) both;
   }
 
   .has-motion .log-list.is-revealed:not(.axis-finished) .log-upcoming .log-entry::before {
@@ -1361,7 +1363,7 @@ button:focus-visible {
   }
 
   .has-motion .log-list.is-revealed:not(.axis-finished) .log-marker {
-    animation: reveal-ink 300ms var(--motion-ease-out) calc(var(--axis-delay, 0ms) + 260ms) both;
+    animation: reveal-ink 300ms var(--motion-ease-out) calc(var(--axis-delay, 0ms) + 190ms) both;
   }
 
   /* Реестр и следующие за ним блоки приходят в новое положение вместе. */
