@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk One: макет главной</title>
+<style>
+@font-face{font-family:'Forum';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/forum-cyrillic-400.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Forum';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/forum-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/golos-text-cyrillic-400.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/golos-text-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/golos-text-cyrillic-500.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/golos-text-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/golos-text-cyrillic-600.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/golos-text-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-cyrillic-400.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-cyrillic-500.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+body{margin:0;background:#ECEAE4}
+a{color:#121212}a:hover{color:#E8480C}
+.m{font-family:'IBM Plex Mono',monospace}
+.f{font-family:'Forum',serif;font-weight:400}
+.tbl td,.tbl th{padding:14px 16px 14px 0;border-top:1px solid #121212;text-align:left;vertical-align:top}
+.hatch{background:repeating-linear-gradient(45deg,#E8480C 0 2px,#ECEAE4 2px 7px)}
+.zones{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.zones span{border-left:1px solid #121212;padding:3px 8px;font-size:10px;color:#5A5852}
+@media (max-width:760px){.charter-grid{grid-template-columns:minmax(0,1fr)!important}.zones{grid-template-columns:repeat(4,minmax(0,1fr))}.zones span:nth-child(n+5){display:none}}
+@media (max-width:600px){.hero-stats{grid-template-columns:minmax(0,1fr)!important}.hero-stats>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0!important;border-left:0!important;border-bottom:1px solid #121212}.hero-stats dd{margin:0!important;text-align:right}.reg-glyph{display:none!important}.ch-cell{flex-direction:row!important;flex-wrap:wrap;align-items:baseline!important;text-align:left!important;gap:6px 16px!important;padding:20px 16px!important}.ch-bar{display:none}.ch-num{flex:0 0 44px;font-size:26px!important}.ch-text{flex:1 1 0;min-width:0;font-size:17px!important}.ch-en{flex-basis:100%;padding-left:60px}.sec{padding:56px 20px!important}.navp{padding:0 20px!important}.h1{font-size:38px!important}.foot-big{font-size:30px!important}.stamp{grid-template-columns:repeat(2,minmax(0,1fr))!important}.log-elev{flex-basis:56px!important;padding-right:8px!important}.log-main{flex-basis:200px!important;padding-left:20px!important}.ph-items,.ph-tag{display:none}.ph-title{font-size:10px!important;letter-spacing:0!important}}
+
+</style>
+</head>
+<body>
+<div style="background: #ECEAE4; color: #121212; font-family: 'Golos Text', system-ui, sans-serif; padding: 12px">
+<div style="border: 1px solid #121212">
+
+<div class="zones m" aria-hidden="true" style="border-bottom: 1px solid #121212"><span style="border-left: 0">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+
+<header style="border-bottom: 1px solid #121212">
+<nav class="m navp" style="max-width: 1320px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; padding: 14px 0; text-decoration: none; font-weight: 500">
+<svg width="12" height="28" viewBox="0 0 12 28" aria-hidden="true"><path d="M6 0 L8.5 4 L10 28 L2 28 L3.5 4 Z" fill="#121212"></path></svg>
+Obelisk One</a>
+<div style="display: flex; flex-wrap: wrap">
+<a href="#section" style="padding: 18px 14px; text-decoration: none">Разрез</a>
+<a href="#registry" style="padding: 18px 14px; text-decoration: none">Реестр</a>
+<a href="#charter" style="padding: 18px 14px; text-decoration: none">Устав</a>
+<a href="#log" style="padding: 18px 14px; text-decoration: none">Журнал</a>
+</div>
+</nav>
+</header>
+
+<!-- HERO / MAP -->
+<section id="top" style="border-bottom: 1px solid #121212">
+<div class="sec" style="max-width: 1320px; margin: 0 auto; padding: 72px 32px 56px; display: flex; flex-wrap: wrap; gap: 48px 56px; align-items: center">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<h1 class="f h1" style="margin: 0; font-size: clamp(44px, 5vw, 96px); line-height: 0.94; text-transform: uppercase">Одно приложение.<br>Вся твоя вселенная.</h1>
+<p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.55">Модульная экосистема, которую я строю по камню: приложения, игры и общие пространства в одном месте. Без рекламы, без магазинов приложений, данные остаются у тебя.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 16px; font-weight: 500">
+<a href="#section" style="padding: 10px 0; text-underline-offset: 5px">Как это устроено</a>
+<a href="#log" style="padding: 10px 0; text-underline-offset: 5px">Журнал стройки</a>
+</div>
+<dl class="m hero-stats" style="margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #121212; font-size: 12px">
+<div style="padding: 12px 12px 0 0"><dt style="color: #5A5852">Фаза</dt><dd style="margin: 6px 0 0">I из VI</dd></div>
+<div style="padding: 12px 12px 0 12px; border-left: 1px solid #121212"><dt style="color: #5A5852">Камней</dt><dd style="margin: 6px 0 0">4 вытесаны, 8 размечены</dd></div>
+<div style="padding: 12px 0 0 12px; border-left: 1px solid #121212"><dt style="color: #5A5852">Масштаб</dt><dd style="margin: 6px 0 0">1 : ∞</dd></div>
+</dl>
+</div>
+
+<figure id="plan" style="flex: 1 1 560px; max-width: 600px; margin: 0; min-width: 0">
+<div style="position: relative; width: 100%; max-width: 600px; aspect-ratio: 600 / 740">
+<svg viewBox="0 0 600 740" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%" role="img" aria-label="Обелиск в разрезе: шесть фаз, фаза I, основание, строится сейчас">
+<defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#ECEAE4"></rect><line x1="0" y1="0" x2="0" y2="7" stroke="#E8480C" stroke-width="3"></line></pattern>
+<pattern id="ground" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#121212" stroke-width="1"></line></pattern>
+</defs>
+<polygon points="130,0 170,80 90,80" fill="#121212"></polygon>
+<polygon points="90,80 170,80 175.33,186.67 84.67,186.67" data-course="6" fill="#ECEAE4" stroke="#121212" stroke-width="1"></polygon>
+<polygon points="84.67,186.67 175.33,186.67 180.67,293.33 79.33,293.33" data-course="5" fill="#ECEAE4" stroke="#121212" stroke-width="1"></polygon>
+<polygon points="79.33,293.33 180.67,293.33 186,400 74,400" data-course="4" fill="#ECEAE4" stroke="#121212" stroke-width="1"></polygon>
+<polygon points="74,400 186,400 191.33,506.67 68.67,506.67" data-course="3" fill="#ECEAE4" stroke="#121212" stroke-width="1"></polygon>
+<polygon points="68.67,506.67 191.33,506.67 196.67,613.33 63.33,613.33" data-course="2" fill="#ECEAE4" stroke="#121212" stroke-width="1"></polygon>
+<polygon points="63.33,613.33 196.67,613.33 202,720 58,720" fill="url(#hatch)" stroke="#121212" data-course="1" stroke-width="2.5"></polygon>
+<path d="M130,0 L170,80 L202,720 L58,720 L90,80 Z" fill="none" stroke="#121212" stroke-width="1.5"></path>
+<g font-family="Forum, serif" font-size="26" text-anchor="middle" stroke-width="5" paint-order="stroke">
+<text x="130" y="142" data-num="6" fill="#121212" stroke="#ECEAE4">VI</text>
+<text x="130" y="249" data-num="5" fill="#121212" stroke="#ECEAE4">V</text>
+<text x="130" y="356" data-num="4" fill="#121212" stroke="#ECEAE4">IV</text>
+<text x="130" y="462" data-num="3" fill="#121212" stroke="#ECEAE4">III</text>
+<text x="130" y="569" data-num="2" fill="#121212" stroke="#ECEAE4">II</text>
+<text x="130" y="676" data-num="1" fill="#121212" stroke="#ECEAE4">I</text>
+</g>
+<line x1="0" y1="720" x2="600" y2="720" stroke="#121212" stroke-width="1.5"></line>
+<rect x="0" y="721" width="600" height="14" fill="url(#ground)"></rect>
+<path d="M22,712 L30,720 L38,712 Z" fill="#121212"></path>
+<text x="0" y="704" font-family="IBM Plex Mono, monospace" font-size="10" fill="#121212">±0.000</text>
+<text x="0" y="692" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5852">03.12.26</text>
+<line x1="20" y1="0" x2="20" y2="600" stroke="#121212" stroke-width="0.75"></line>
+<path d="M14,6 L26,-6 M14,606 L26,594" stroke="#121212" stroke-width="1"></path>
+<text transform="translate(12 300) rotate(-90)" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#121212">ВЫСОТА НЕ ОГРАНИЧЕНА</text>
+<g stroke="#121212" stroke-width="0.75" fill="#121212">
+<circle cx="182" cy="133.33" r="2.5"></circle><line x1="182" y1="133.33" x2="330" y2="133.33"></line>
+<circle cx="187" cy="240" r="2.5"></circle><line x1="187" y1="240" x2="330" y2="240"></line>
+<circle cx="193" cy="346.67" r="2.5"></circle><line x1="193" y1="346.67" x2="330" y2="346.67"></line>
+<circle cx="198" cy="453.33" r="2.5"></circle><line x1="198" y1="453.33" x2="330" y2="453.33"></line>
+<circle cx="203" cy="560" r="2.5"></circle><line x1="203" y1="560" x2="330" y2="560"></line>
+<circle cx="209" cy="666.67" r="2.5"></circle><line x1="209" y1="666.67" x2="330" y2="666.67"></line>
+</g>
+</svg>
+
+<button type="button" data-phase="VI" aria-pressed="false" style="position: absolute; left: 57%; width: 43%; top: calc(18.02% - 25px); display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0 0 6px; border: 0; background: transparent; text-align: left; font: inherit; color: #121212; cursor: pointer">
+<span class="m ph-title" style="display: flex; align-items: center; gap: 10px; height: 22px; font-size: 12px; line-height: 1; text-transform: uppercase; letter-spacing: 0.05em">
+<span style="font-weight: 500; text-decoration: none; text-underline-offset: 4px">Фаза VI. Платформа</span>
+<span class="ph-tag" style="padding: 2px 6px; background: transparent; border: 1px solid #A9A59C">далее</span>
+</span>
+<span class="ph-items" style="font-size: 13px; line-height: 1.45; color: #5A5852">Obelisk SDK, документация, открытие для разработчиков</span>
+</button>
+
+<button type="button" data-phase="V" aria-pressed="false" style="position: absolute; left: 57%; width: 43%; top: calc(32.43% - 25px); display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0 0 6px; border: 0; background: transparent; text-align: left; font: inherit; color: #121212; cursor: pointer">
+<span class="m ph-title" style="display: flex; align-items: center; gap: 10px; height: 22px; font-size: 12px; line-height: 1; text-transform: uppercase; letter-spacing: 0.05em">
+<span style="font-weight: 500; text-decoration: none; text-underline-offset: 4px">Фаза V. Расширение</span>
+<span class="ph-tag" style="padding: 2px 6px; background: transparent; border: 1px solid #A9A59C">далее</span>
+</span>
+<span class="ph-items" style="font-size: 13px; line-height: 1.45; color: #5A5852">Новые приложения и связи между модулями</span>
+</button>
+
+<button type="button" data-phase="IV" aria-pressed="false" style="position: absolute; left: 57%; width: 43%; top: calc(46.85% - 25px); display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0 0 6px; border: 0; background: transparent; text-align: left; font: inherit; color: #121212; cursor: pointer">
+<span class="m ph-title" style="display: flex; align-items: center; gap: 10px; height: 22px; font-size: 12px; line-height: 1; text-transform: uppercase; letter-spacing: 0.05em">
+<span style="font-weight: 500; text-decoration: none; text-underline-offset: 4px">Фаза IV. Пространства</span>
+<span class="ph-tag" style="padding: 2px 6px; background: transparent; border: 1px solid #A9A59C">далее</span>
+</span>
+<span class="ph-items" style="font-size: 13px; line-height: 1.45; color: #5A5852">Личные и общие пространства, приглашения, роли</span>
+</button>
+
+<button type="button" data-phase="III" aria-pressed="false" style="position: absolute; left: 57%; width: 43%; top: calc(61.26% - 25px); display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0 0 6px; border: 0; background: transparent; text-align: left; font: inherit; color: #121212; cursor: pointer">
+<span class="m ph-title" style="display: flex; align-items: center; gap: 10px; height: 22px; font-size: 12px; line-height: 1; text-transform: uppercase; letter-spacing: 0.05em">
+<span style="font-weight: 500; text-decoration: none; text-underline-offset: 4px">Фаза III. Интеграция</span>
+<span class="ph-tag" style="padding: 2px 6px; background: transparent; border: 1px solid #A9A59C">далее</span>
+</span>
+<span class="ph-items" style="font-size: 13px; line-height: 1.45; color: #5A5852">Перенос существующих проектов с их данными</span>
+</button>
+
+<button type="button" data-phase="II" aria-pressed="false" style="position: absolute; left: 57%; width: 43%; top: calc(75.68% - 25px); display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0 0 6px; border: 0; background: transparent; text-align: left; font: inherit; color: #121212; cursor: pointer">
+<span class="m ph-title" style="display: flex; align-items: center; gap: 10px; height: 22px; font-size: 12px; line-height: 1; text-transform: uppercase; letter-spacing: 0.05em">
+<span style="font-weight: 500; text-decoration: none; text-underline-offset: 4px">Фаза II. Ядро</span>
+<span class="ph-tag" style="padding: 2px 6px; background: transparent; border: 1px solid #A9A59C">далее</span>
+</span>
+<span class="ph-items" style="font-size: 13px; line-height: 1.45; color: #5A5852">Obelisk ID, разрешения, реестр приложений</span>
+</button>
+
+<button type="button" data-phase="I" aria-pressed="true" style="position: absolute; left: 57%; width: 43%; top: calc(90.09% - 25px); display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0 0 6px; border: 0; background: transparent; text-align: left; font: inherit; color: #121212; cursor: pointer">
+<span class="m ph-title" style="display: flex; align-items: center; gap: 10px; height: 22px; font-size: 12px; line-height: 1; text-transform: uppercase; letter-spacing: 0.05em">
+<span style="font-weight: 500; text-decoration: underline; text-underline-offset: 4px">Фаза I. Основание</span>
+<span class="ph-tag" style="padding: 2px 6px; background: #E8480C; border: 1px solid #E8480C">строится</span>
+</span>
+<span class="ph-items" style="font-size: 13px; line-height: 1.45; color: #121212">Рабочий стол, каталог, дизайн-система, PWA</span>
+</button>
+
+</div>
+<figcaption class="m" style="margin-top: 16px; font-size: 11px; color: #5A5852">Рис. 1. Карта разработки. Строится снизу вверх, штриховкой отмечен текущий этап. Нажми на фазу, чтобы выделить её.</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- CROSS-SECTION -->
+<section id="section" style="border-bottom: 1px solid #121212">
+<div class="sec" style="max-width: 1320px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px">
+<h2 class="f" style="margin: 0; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; text-transform: uppercase">Разрез платформы</h2>
+<p style="margin: 0; max-width: 460px; font-size: 15px; line-height: 1.55; color: #3A3935">Приложения стоят на общих слоях. Каждый новый камень не строит фундамент заново, а опирается на то, что уже есть.</p>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #121212">
+<div style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #121212">
+<div class="m" style="flex: 0 0 200px; padding: 16px 16px 16px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; display: flex; flex-direction: column; gap: 4px"><span>Слой 5</span><span style="color: #5A5852">Приложения</span><span style="color: #5A5852; text-transform: none; letter-spacing: 0">4 вытесаны, 8 размечены</span></div>
+<div style="flex: 1 1 320px; padding: 20px 0 0 12px; border-left: 1px solid #121212; display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end">
+
+<span style="padding: 22px 16px 10px; font-size: 13px; font-weight: 500; background: #121212; color: #ECEAE4; border: 1px solid #121212">Comics</span>
+
+<span style="padding: 14px 16px 10px; font-size: 13px; font-weight: 500; background: #121212; color: #ECEAE4; border: 1px solid #121212">Home</span>
+
+<span style="padding: 30px 16px 10px; font-size: 13px; font-weight: 500; background: #121212; color: #ECEAE4; border: 1px solid #121212">Общий обелиск</span>
+
+<span style="padding: 18px 16px 10px; font-size: 13px; font-weight: 500; background: #121212; color: #ECEAE4; border: 1px solid #121212">Music</span>
+
+<span style="padding: 22px 16px 10px; font-size: 13px; font-weight: 500; background: transparent; color: #121212; border: 1px dashed #121212">Universe</span>
+
+<span style="padding: 14px 16px 10px; font-size: 13px; font-weight: 500; background: transparent; color: #121212; border: 1px dashed #121212">Story</span>
+
+<span style="padding: 30px 16px 10px; font-size: 13px; font-weight: 500; background: transparent; color: #121212; border: 1px dashed #121212">Local</span>
+
+<span style="padding: 18px 16px 10px; font-size: 13px; font-weight: 500; background: transparent; color: #121212; border: 1px dashed #121212">Party</span>
+
+<span style="padding: 22px 16px 10px; font-size: 13px; font-weight: 500; background: transparent; color: #121212; border: 1px dashed #121212">Capsule</span>
+
+<span style="padding: 14px 16px 10px; font-size: 13px; font-weight: 500; background: transparent; color: #121212; border: 1px dashed #121212">Galaxy</span>
+
+<span style="padding: 30px 16px 10px; font-size: 13px; font-weight: 500; background: transparent; color: #121212; border: 1px dashed #121212">Artifact</span>
+
+<span style="padding: 18px 16px 10px; font-size: 13px; font-weight: 500; background: transparent; color: #121212; border: 1px dashed #121212">Museum</span>
+
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #121212">
+<div class="m" style="flex: 0 0 200px; padding: 16px 16px 16px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; display: flex; flex-direction: column; gap: 4px"><span>Слой 4</span><span style="color: #5A5852">Obelisk Spaces</span></div>
+<div style="flex: 1 1 320px; display: flex; flex-wrap: wrap; font-size: 14px">
+<span style="flex: 1 1 140px; padding: 16px 12px; border-left: 1px solid #121212; display: flex; flex-direction: column; gap: 6px"><span>Семья</span><span class="m" style="font-size: 11px; color: #5A5852">Home, календарь, галерея</span></span>
+<span style="flex: 1 1 140px; padding: 16px 12px; border-left: 1px solid #121212; display: flex; flex-direction: column; gap: 6px"><span>Друзья</span><span class="m" style="font-size: 11px; color: #5A5852">Story, Party, игры</span></span>
+<span style="flex: 1 1 140px; padding: 16px 12px; border-left: 1px solid #121212; display: flex; flex-direction: column; gap: 6px"><span>Сообщество</span><span class="m" style="font-size: 11px; color: #5A5852">Universe, Общий обелиск</span></span>
+<span style="flex: 1 1 140px; padding: 16px 12px; border-left: 1px solid #121212; display: flex; flex-direction: column; gap: 6px"><span>Вход по приглашению</span><span class="m" style="font-size: 11px; color: #5A5852">роли и разрешения</span></span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #121212">
+<div class="m" style="flex: 0 0 200px; padding: 16px 16px 16px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; display: flex; flex-direction: column; gap: 4px"><span>Слой 3</span><span style="color: #5A5852">Obelisk ID</span></div>
+<div style="flex: 1 1 320px; padding: 16px 12px; border-left: 1px solid #121212; font-size: 14px; display: flex; flex-direction: column; gap: 6px"><span>Один аккаунт. Каждое приложение видит только то, что ему разрешено.</span><span class="m" style="font-size: 11px; color: #5A5852">профиль, сессии, приватность, экспорт и удаление данных</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #121212">
+<div class="m" style="flex: 0 0 200px; padding: 16px 16px 16px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; display: flex; flex-direction: column; gap: 4px"><span>Слой 2</span><span style="color: #5A5852">Obelisk Core</span></div>
+<div class="m" style="flex: 1 1 320px; display: flex; flex-wrap: wrap; font-size: 12px">
+<span style="flex: 1 1 110px; padding: 16px 12px; border-left: 1px solid #121212">Аутентификация</span><span style="flex: 1 1 110px; padding: 16px 12px; border-left: 1px solid #121212">Права</span><span style="flex: 1 1 110px; padding: 16px 12px; border-left: 1px solid #121212">Уведомления</span><span style="flex: 1 1 110px; padding: 16px 12px; border-left: 1px solid #121212">Хранилище</span><span style="flex: 1 1 110px; padding: 16px 12px; border-left: 1px solid #121212">Поиск</span><span style="flex: 1 1 110px; padding: 16px 12px; border-left: 1px solid #121212">Синхронизация</span><span style="flex: 1 1 110px; padding: 16px 12px; border-left: 1px solid #121212">События</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #121212">
+<div class="m" style="flex: 0 0 200px; padding: 16px 16px 16px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; display: flex; flex-direction: column; gap: 4px"><span>Слой 1, строится</span><span style="color: #5A5852">Основание</span></div>
+<div class="hatch" style="flex: 1 1 320px; padding: 14px 12px; border-left: 1px solid #121212">
+<span class="m" style="background: #ECEAE4; padding: 4px 8px; font-size: 12px; line-height: 2">PWA в браузере: iOS, Android, macOS, Windows, Linux</span>
+</div>
+</div>
+</div>
+<p class="m" style="margin: 0; font-size: 11px; color: #5A5852">Рис. 2. Разрез. Залитые камни вытесаны, пунктирные размечены.</p>
+</div>
+</section>
+
+<!-- REGISTRY -->
+<section id="registry" style="border-bottom: 1px solid #121212">
+<div class="sec" style="max-width: 1320px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 class="f" style="margin: 0; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; text-transform: uppercase">Реестр камней</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3935; max-width: 460px">Каждое приложение занесено в реестр под своим номером. Вытесанные уже работают, размеченные ждут своей очереди.</p>
+</div>
+<div role="group" aria-label="Фильтр реестра" style="display: flex; flex-wrap: wrap">
+
+<button type="button" data-filter="all" aria-pressed="true" class="m" style="margin-left: -1px; min-height: 44px; padding: 0 16px; border: 1px solid #121212; border-radius: 0; background: #121212; color: #ECEAE4; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer">Все (12)</button>
+
+<button type="button" data-filter="live" aria-pressed="false" class="m" style="margin-left: -1px; min-height: 44px; padding: 0 16px; border: 1px solid #121212; border-radius: 0; background: transparent; color: #121212; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer">Вытесаны (4)</button>
+
+<button type="button" data-filter="idea" aria-pressed="false" class="m" style="margin-left: -1px; min-height: 44px; padding: 0 16px; border: 1px solid #121212; border-radius: 0; background: transparent; color: #121212; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer">Размечены (8)</button>
+
+</div>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #121212">
+
+<li data-e="1" style="border-bottom: 1px solid #121212; padding: 20px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
+<span class="m" style="flex: 0 0 64px; font-size: 12px; color: #5A5852">OB-01</span>
+<span class="reg-glyph" aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: flex-end; width: 20px; height: 32px"><span style="width: 20px; height: 26px; background: #121212; border: 1px solid #121212; box-sizing: border-box"></span></span>
+<span class="f" style="flex: 1 1 240px; font-size: 28px; line-height: 1.1; text-transform: uppercase">Obelisk Comics</span>
+<span style="flex: 2 1 260px; font-size: 15px; line-height: 1.5; color: #3A3935">Личная библиотека комиксов</span>
+<span class="m" style="flex: 1 1 150px; font-size: 12px; color: #3A3935">связь со Story</span>
+<span style="flex: 0 0 104px; display: flex; justify-content: flex-end"><span class="m" style="padding: 5px 9px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; background: #121212; color: #ECEAE4; border: 1px solid #121212">вытесан</span></span>
+</li>
+
+<li data-e="1" style="border-bottom: 1px solid #121212; padding: 20px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
+<span class="m" style="flex: 0 0 64px; font-size: 12px; color: #5A5852">OB-02</span>
+<span class="reg-glyph" aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: flex-end; width: 20px; height: 32px"><span style="width: 20px; height: 18px; background: #121212; border: 1px solid #121212; box-sizing: border-box"></span></span>
+<span class="f" style="flex: 1 1 240px; font-size: 28px; line-height: 1.1; text-transform: uppercase">Obelisk Home</span>
+<span style="flex: 2 1 260px; font-size: 15px; line-height: 1.5; color: #3A3935">Цифровой помощник для семьи</span>
+<span class="m" style="flex: 1 1 150px; font-size: 12px; color: #3A3935">живёт в пространствах</span>
+<span style="flex: 0 0 104px; display: flex; justify-content: flex-end"><span class="m" style="padding: 5px 9px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; background: #121212; color: #ECEAE4; border: 1px solid #121212">вытесан</span></span>
+</li>
+
+<li data-e="1" style="border-bottom: 1px solid #121212; padding: 20px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
+<span class="m" style="flex: 0 0 64px; font-size: 12px; color: #5A5852">OB-03</span>
+<span class="reg-glyph" aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: flex-end; width: 20px; height: 32px"><span style="width: 20px; height: 32px; background: #121212; border: 1px solid #121212; box-sizing: border-box"></span></span>
+<span class="f" style="flex: 1 1 240px; font-size: 28px; line-height: 1.1; text-transform: uppercase">Общий обелиск</span>
+<span style="flex: 2 1 260px; font-size: 15px; line-height: 1.5; color: #3A3935">Коллективная социальная игра</span>
+<span class="m" style="flex: 1 1 150px; font-size: 12px; color: #3A3935">живёт в пространствах</span>
+<span style="flex: 0 0 104px; display: flex; justify-content: flex-end"><span class="m" style="padding: 5px 9px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; background: #121212; color: #ECEAE4; border: 1px solid #121212">вытесан</span></span>
+</li>
+
+<li data-e="1" style="border-bottom: 1px solid #121212; padding: 20px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
+<span class="m" style="flex: 0 0 64px; font-size: 12px; color: #5A5852">OB-04</span>
+<span class="reg-glyph" aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: flex-end; width: 20px; height: 32px"><span style="width: 20px; height: 22px; background: #121212; border: 1px solid #121212; box-sizing: border-box"></span></span>
+<span class="f" style="flex: 1 1 240px; font-size: 28px; line-height: 1.1; text-transform: uppercase">Obelisk Music</span>
+<span style="flex: 2 1 260px; font-size: 15px; line-height: 1.5; color: #3A3935">Музыкальный клиент, родом из терминала</span>
+<span class="m" style="flex: 1 1 150px; font-size: 12px; color: #3A3935"></span>
+<span style="flex: 0 0 104px; display: flex; justify-content: flex-end"><span class="m" style="padding: 5px 9px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; background: #121212; color: #ECEAE4; border: 1px solid #121212">вытесан</span></span>
+</li>
+
+<li data-e="0" style="border-bottom: 1px solid #121212; padding: 20px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
+<span class="m" style="flex: 0 0 64px; font-size: 12px; color: #5A5852">OB-05</span>
+<span class="reg-glyph" aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: flex-end; width: 20px; height: 32px"><span style="width: 20px; height: 26px; background: transparent; border: 1px dashed #121212; box-sizing: border-box"></span></span>
+<span class="f" style="flex: 1 1 240px; font-size: 28px; line-height: 1.1; text-transform: uppercase">Obelisk Universe</span>
+<span style="flex: 2 1 260px; font-size: 15px; line-height: 1.5; color: #3A3935">Свои вымышленные вселенные</span>
+<span class="m" style="flex: 1 1 150px; font-size: 12px; color: #3A3935">связь со Story</span>
+<span style="flex: 0 0 104px; display: flex; justify-content: flex-end"><span class="m" style="padding: 5px 9px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; background: transparent; color: #121212; border: 1px dashed #121212">размечен</span></span>
+</li>
+
+<li data-e="0" style="border-bottom: 1px solid #121212; padding: 20px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
+<span class="m" style="flex: 0 0 64px; font-size: 12px; color: #5A5852">OB-06</span>
+<span class="reg-glyph" aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: flex-end; width: 20px; height: 32px"><span style="width: 20px; height: 18px; background: transparent; border: 1px dashed #121212; box-sizing: border-box"></span></span>
+<span class="f" style="flex: 1 1 240px; font-size: 28px; line-height: 1.1; text-transform: uppercase">Obelisk Story</span>
+<span style="flex: 2 1 260px; font-size: 15px; line-height: 1.5; color: #3A3935">Истории, которые пишут вместе</span>
+<span class="m" style="flex: 1 1 150px; font-size: 12px; color: #3A3935">связь с Universe и Comics</span>
+<span style="flex: 0 0 104px; display: flex; justify-content: flex-end"><span class="m" style="padding: 5px 9px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; background: transparent; color: #121212; border: 1px dashed #121212">размечен</span></span>
+</li>
+
+<li data-e="0" style="border-bottom: 1px solid #121212; padding: 20px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
+<span class="m" style="flex: 0 0 64px; font-size: 12px; color: #5A5852">OB-07</span>
+<span class="reg-glyph" aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: flex-end; width: 20px; height: 32px"><span style="width: 20px; height: 32px; background: transparent; border: 1px dashed #121212; box-sizing: border-box"></span></span>
+<span class="f" style="flex: 1 1 240px; font-size: 28px; line-height: 1.1; text-transform: uppercase">Obelisk Local</span>
+<span style="flex: 2 1 260px; font-size: 15px; line-height: 1.5; color: #3A3935">Локальная социальная сеть</span>
+<span class="m" style="flex: 1 1 150px; font-size: 12px; color: #3A3935">живёт в пространствах</span>
+<span style="flex: 0 0 104px; display: flex; justify-content: flex-end"><span class="m" style="padding: 5px 9px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; background: transparent; color: #121212; border: 1px dashed #121212">размечен</span></span>
+</li>
+
+<li data-e="0" style="border-bottom: 1px solid #121212; padding: 20px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
+<span class="m" style="flex: 0 0 64px; font-size: 12px; color: #5A5852">OB-08</span>
+<span class="reg-glyph" aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: flex-end; width: 20px; height: 32px"><span style="width: 20px; height: 22px; background: transparent; border: 1px dashed #121212; box-sizing: border-box"></span></span>
+<span class="f" style="flex: 1 1 240px; font-size: 28px; line-height: 1.1; text-transform: uppercase">Obelisk Party</span>
+<span style="flex: 2 1 260px; font-size: 15px; line-height: 1.5; color: #3A3935">Совместные мини-игры</span>
+<span class="m" style="flex: 1 1 150px; font-size: 12px; color: #3A3935">живёт в пространствах</span>
+<span style="flex: 0 0 104px; display: flex; justify-content: flex-end"><span class="m" style="padding: 5px 9px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; background: transparent; color: #121212; border: 1px dashed #121212">размечен</span></span>
+</li>
+
+<li data-e="0" style="border-bottom: 1px solid #121212; padding: 20px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
+<span class="m" style="flex: 0 0 64px; font-size: 12px; color: #5A5852">OB-09</span>
+<span class="reg-glyph" aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: flex-end; width: 20px; height: 32px"><span style="width: 20px; height: 26px; background: transparent; border: 1px dashed #121212; box-sizing: border-box"></span></span>
+<span class="f" style="flex: 1 1 240px; font-size: 28px; line-height: 1.1; text-transform: uppercase">Obelisk Capsule</span>
+<span style="flex: 2 1 260px; font-size: 15px; line-height: 1.5; color: #3A3935">Цифровые капсулы времени</span>
+<span class="m" style="flex: 1 1 150px; font-size: 12px; color: #3A3935">живёт в пространствах</span>
+<span style="flex: 0 0 104px; display: flex; justify-content: flex-end"><span class="m" style="padding: 5px 9px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; background: transparent; color: #121212; border: 1px dashed #121212">размечен</span></span>
+</li>
+
+<li data-e="0" style="border-bottom: 1px solid #121212; padding: 20px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
+<span class="m" style="flex: 0 0 64px; font-size: 12px; color: #5A5852">OB-10</span>
+<span class="reg-glyph" aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: flex-end; width: 20px; height: 32px"><span style="width: 20px; height: 18px; background: transparent; border: 1px dashed #121212; box-sizing: border-box"></span></span>
+<span class="f" style="flex: 1 1 240px; font-size: 28px; line-height: 1.1; text-transform: uppercase">Obelisk Galaxy</span>
+<span style="flex: 2 1 260px; font-size: 15px; line-height: 1.5; color: #3A3935">Интерактивная карта знаний</span>
+<span class="m" style="flex: 1 1 150px; font-size: 12px; color: #3A3935"></span>
+<span style="flex: 0 0 104px; display: flex; justify-content: flex-end"><span class="m" style="padding: 5px 9px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; background: transparent; color: #121212; border: 1px dashed #121212">размечен</span></span>
+</li>
+
+<li data-e="0" style="border-bottom: 1px solid #121212; padding: 20px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
+<span class="m" style="flex: 0 0 64px; font-size: 12px; color: #5A5852">OB-11</span>
+<span class="reg-glyph" aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: flex-end; width: 20px; height: 32px"><span style="width: 20px; height: 32px; background: transparent; border: 1px dashed #121212; box-sizing: border-box"></span></span>
+<span class="f" style="flex: 1 1 240px; font-size: 28px; line-height: 1.1; text-transform: uppercase">Obelisk Artifact</span>
+<span style="flex: 2 1 260px; font-size: 15px; line-height: 1.5; color: #3A3935">Цифровые паспорта вещей</span>
+<span class="m" style="flex: 1 1 150px; font-size: 12px; color: #3A3935">связь с Museum</span>
+<span style="flex: 0 0 104px; display: flex; justify-content: flex-end"><span class="m" style="padding: 5px 9px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; background: transparent; color: #121212; border: 1px dashed #121212">размечен</span></span>
+</li>
+
+<li data-e="0" style="border-bottom: 1px solid #121212; padding: 20px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
+<span class="m" style="flex: 0 0 64px; font-size: 12px; color: #5A5852">OB-12</span>
+<span class="reg-glyph" aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: flex-end; width: 20px; height: 32px"><span style="width: 20px; height: 22px; background: transparent; border: 1px dashed #121212; box-sizing: border-box"></span></span>
+<span class="f" style="flex: 1 1 240px; font-size: 28px; line-height: 1.1; text-transform: uppercase">Obelisk Museum</span>
+<span style="flex: 2 1 260px; font-size: 15px; line-height: 1.5; color: #3A3935">Личные виртуальные музеи</span>
+<span class="m" style="flex: 1 1 150px; font-size: 12px; color: #3A3935">связь с Artifact</span>
+<span style="flex: 0 0 104px; display: flex; justify-content: flex-end"><span class="m" style="padding: 5px 9px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; background: transparent; color: #121212; border: 1px dashed #121212">размечен</span></span>
+</li>
+
+</ol>
+<p class="m" style="margin: 0; font-size: 11px; color: #5A5852">Показано <span id="shown">12</span> из 12. Высота значка показывает камень в разрезе платформы.</p>
+</div>
+</section>
+
+<!-- CHARTER as inscription -->
+<section id="charter" style="background: #121212; color: #ECEAE4">
+<div class="sec" style="max-width: 1180px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; align-items: center; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<h2 class="f" style="margin: 0; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; text-transform: uppercase">Устав обелиска</h2>
+<p class="m" style="margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.2em; color: #A8A59D">Девять статей, высеченных 03.12.2026</p>
+</div>
+<div style="width: 100%; border: 1px solid #4A4944; padding: 6px">
+<ol class="charter-grid" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #4A4944; border-left: 1px solid #4A4944">
+
+<li class="ch-cell" style="border-right: 1px solid #4A4944; border-bottom: 1px solid #4A4944; padding: 36px 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<span class="f ch-num" style="font-size: 40px; line-height: 1; color: #ECEAE4">I</span>
+<span class="ch-bar" style="width: 24px; height: 1px; background: #ECEAE4"></span>
+<span class="f ch-text" style="font-size: 22px; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.03em">Каждое приложение живёт само по себе</span>
+<span class="m ch-en" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #A8A59D">Modular First</span>
+</li>
+
+<li class="ch-cell" style="border-right: 1px solid #4A4944; border-bottom: 1px solid #4A4944; padding: 36px 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<span class="f ch-num" style="font-size: 40px; line-height: 1; color: #ECEAE4">II</span>
+<span class="ch-bar" style="width: 24px; height: 1px; background: #ECEAE4"></span>
+<span class="f ch-text" style="font-size: 22px; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.03em">Открывается в браузере, без магазинов</span>
+<span class="m ch-en" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #A8A59D">Web First</span>
+</li>
+
+<li class="ch-cell" style="border-right: 1px solid #4A4944; border-bottom: 1px solid #4A4944; padding: 36px 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<span class="f ch-num" style="font-size: 40px; line-height: 1; color: #ECEAE4">III</span>
+<span class="ch-bar" style="width: 24px; height: 1px; background: #ECEAE4"></span>
+<span class="f ch-text" style="font-size: 22px; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.03em">Данные принадлежат тебе</span>
+<span class="m ch-en" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #A8A59D">Privacy First</span>
+</li>
+
+<li class="ch-cell" style="border-right: 1px solid #4A4944; border-bottom: 1px solid #4A4944; padding: 36px 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<span class="f ch-num" style="font-size: 40px; line-height: 1; color: #ECEAE4">IV</span>
+<span class="ch-bar" style="width: 24px; height: 1px; background: #ECEAE4"></span>
+<span class="f ch-text" style="font-size: 22px; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.03em">Работает без сети, где это возможно</span>
+<span class="m ch-en" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #A8A59D">Local First</span>
+</li>
+
+<li class="ch-cell" style="border-right: 1px solid #4A4944; border-bottom: 1px solid #4A4944; padding: 36px 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<span class="f ch-num" style="font-size: 40px; line-height: 1; color: #ECEAE4">V</span>
+<span class="ch-bar" style="width: 24px; height: 1px; background: #ECEAE4"></span>
+<span class="f ch-text" style="font-size: 22px; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.03em">Удобство важнее вовлечённости</span>
+<span class="m ch-en" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #A8A59D">User First</span>
+</li>
+
+<li class="ch-cell" style="border-right: 1px solid #4A4944; border-bottom: 1px solid #4A4944; padding: 36px 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<span class="f ch-num" style="font-size: 40px; line-height: 1; color: #ECEAE4">VI</span>
+<span class="ch-bar" style="width: 24px; height: 1px; background: #ECEAE4"></span>
+<span class="f ch-text" style="font-size: 22px; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.03em">Ты сам собираешь свою среду</span>
+<span class="m ch-en" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #A8A59D">Freedom of Choice</span>
+</li>
+
+<li class="ch-cell" style="border-right: 1px solid #4A4944; border-bottom: 1px solid #4A4944; padding: 36px 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<span class="f ch-num" style="font-size: 40px; line-height: 1; color: #ECEAE4">VII</span>
+<span class="ch-bar" style="width: 24px; height: 1px; background: #ECEAE4"></span>
+<span class="f ch-text" style="font-size: 22px; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.03em">Один чистый язык для всего</span>
+<span class="m ch-en" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #A8A59D">Minimalism</span>
+</li>
+
+<li class="ch-cell" style="border-right: 1px solid #4A4944; border-bottom: 1px solid #4A4944; padding: 36px 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<span class="f ch-num" style="font-size: 40px; line-height: 1; color: #ECEAE4">VIII</span>
+<span class="ch-bar" style="width: 24px; height: 1px; background: #ECEAE4"></span>
+<span class="f ch-text" style="font-size: 22px; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.03em">Главное бесплатно</span>
+<span class="m ch-en" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #A8A59D">Accessibility</span>
+</li>
+
+<li class="ch-cell" style="border-right: 1px solid #4A4944; border-bottom: 1px solid #4A4944; padding: 36px 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<span class="f ch-num" style="font-size: 40px; line-height: 1; color: #ECEAE4">IX</span>
+<span class="ch-bar" style="width: 24px; height: 1px; background: #ECEAE4"></span>
+<span class="f ch-text" style="font-size: 22px; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.03em">Никакой рекламы. Никогда</span>
+<span class="m ch-en" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #A8A59D">No Advertising</span>
+</li>
+
+</ol>
+</div>
+</div>
+</section>
+
+<!-- LOG -->
+<section id="log">
+<div class="sec" style="max-width: 1320px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 class="f" style="margin: 0; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; text-transform: uppercase">Журнал стройки</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3935; max-width: 460px">Каждая запись поднимает отметку. Журнал растёт снизу вверх, как и сам обелиск.</p>
+</div>
+<p class="m" style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em"><span>■ сделано</span><span>□ дальше</span></p>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+
+<li style="display: flex; flex-wrap: wrap">
+<span class="m log-elev" style="flex: 0 0 96px; padding: 30px 16px 0 0; font-size: 12px; text-align: right; color: #5A5852">+0.003</span>
+<div class="log-main" style="flex: 1 1 280px; min-width: 0; position: relative; border-left: 1px dashed #121212; padding: 24px 0 32px 32px; display: flex; flex-wrap: wrap; gap: 8px 32px">
+<span aria-hidden="true" style="position: absolute; left: -7px; top: 31px; width: 12px; height: 12px; background: #ECEAE4; border: 1px dashed #121212"></span>
+<span class="m" style="flex: 0 0 120px; font-size: 12px; line-height: 1.6; color: #5A5852">Скоро<br>Фаза I</span>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 8px; color: #5A5852">
+<span class="m" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em">□ дальше</span>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; line-height: 1.25">Прототип рабочего стола</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Первый экран Obelisk One: подключённые приложения и свободные места для новых.</p>
+</div>
+</div>
+</li>
+
+<li style="display: flex; flex-wrap: wrap">
+<span class="m log-elev" style="flex: 0 0 96px; padding: 30px 16px 0 0; font-size: 12px; text-align: right">+0.002</span>
+<div class="log-main" style="flex: 1 1 280px; min-width: 0; position: relative; border-left: 1px solid #121212; padding: 24px 0 32px 32px; display: flex; flex-wrap: wrap; gap: 8px 32px; border-top: 1px solid #121212">
+<span aria-hidden="true" style="position: absolute; left: -7px; top: 31px; width: 12px; height: 12px; background: #121212"></span>
+<span class="m" style="flex: 0 0 120px; font-size: 12px; line-height: 1.6">03.12.2026<br><span style="color: #5A5852">Фаза I</span></span>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 8px">
+<span class="m" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em">■ сделано</span>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; line-height: 1.25">Нарисован макет сайта</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3935">Чертёжный стиль, карта разработки в виде обелиска, разрез платформы, реестр камней и этот журнал.</p>
+</div>
+</div>
+</li>
+
+<li style="display: flex; flex-wrap: wrap">
+<span class="m log-elev" style="flex: 0 0 96px; padding: 30px 16px 0 0; font-size: 12px; text-align: right">+0.001</span>
+<div class="log-main" style="flex: 1 1 280px; min-width: 0; position: relative; border-left: 1px solid #121212; padding: 24px 0 32px 32px; display: flex; flex-wrap: wrap; gap: 8px 32px; border-top: 1px solid #121212">
+<span aria-hidden="true" style="position: absolute; left: -7px; top: 31px; width: 12px; height: 12px; background: #121212"></span>
+<span class="m" style="flex: 0 0 120px; font-size: 12px; line-height: 1.6">03.12.2026<br><span style="color: #5A5852">Фаза I</span></span>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 8px">
+<span class="m" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em">■ сделано</span>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; line-height: 1.25">Заложен первый камень: Product Vision</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3935">Описал концепцию, принципы и шесть фаз развития.</p>
+</div>
+</div>
+</li>
+
+<li style="display: flex; flex-wrap: wrap; align-items: stretch">
+<span class="m log-elev" style="flex: 0 0 96px; padding: 14px 16px 0 0; font-size: 12px; text-align: right; font-weight: 500">±0.000</span>
+<div class="log-main" style="flex: 1 1 280px; min-width: 0; border-top: 2px solid #121212; display: flex; flex-direction: column">
+<div class="m" style="padding: 12px 0 12px 32px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em">Начало стройки</div>
+<div class="hatch" style="height: 14px"></div>
+</div>
+</li>
+</ol>
+</div>
+</section>
+
+<!-- FOOTER with title block -->
+<footer style="background: #121212; color: #ECEAE4">
+<div class="sec" style="max-width: 1320px; margin: 0 auto; padding: 80px 32px 32px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 48px">
+<p class="f foot-big" style="flex: 999 1 520px; margin: 0; font-size: clamp(32px, 4vw, 64px); line-height: 1; text-transform: uppercase">Build independently.<br>Connect everything.</p>
+<dl class="m stamp" style="flex: 1 1 380px; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #5A5852; border-left: 1px solid #5A5852; font-size: 11px">
+
+<div style="padding: 10px; border-right: 1px solid #5A5852; border-bottom: 1px solid #5A5852"><dt style="color: #A8A59D">Проект</dt><dd style="margin: 4px 0 0">Obelisk One</dd></div>
+
+<div style="padding: 10px; border-right: 1px solid #5A5852; border-bottom: 1px solid #5A5852"><dt style="color: #A8A59D">Студия</dt><dd style="margin: 4px 0 0">Obelisk Labs</dd></div>
+
+<div style="padding: 10px; border-right: 1px solid #5A5852; border-bottom: 1px solid #5A5852"><dt style="color: #A8A59D">Стадия</dt><dd style="margin: 4px 0 0">Фаза I</dd></div>
+
+<div style="padding: 10px; border-right: 1px solid #5A5852; border-bottom: 1px solid #5A5852"><dt style="color: #A8A59D">Масштаб</dt><dd style="margin: 4px 0 0">1 : ∞</dd></div>
+
+<div style="padding: 10px; border-right: 1px solid #5A5852; border-bottom: 1px solid #5A5852"><dt style="color: #A8A59D">Разраб.</dt><dd style="margin: 4px 0 0">Daniel Temkin</dd></div>
+
+<div style="padding: 10px; border-right: 1px solid #5A5852; border-bottom: 1px solid #5A5852"><dt style="color: #A8A59D">Дата</dt><dd style="margin: 4px 0 0">03.12.2026</dd></div>
+
+<div style="padding: 10px; border-right: 1px solid #5A5852; border-bottom: 1px solid #5A5852"><dt style="color: #A8A59D">Лист</dt><dd style="margin: 4px 0 0">1</dd></div>
+
+<div style="padding: 10px; border-right: 1px solid #5A5852; border-bottom: 1px solid #5A5852"><dt style="color: #A8A59D">Листов</dt><dd style="margin: 4px 0 0">∞</dd></div>
+
+</dl>
+</div>
+</footer>
+
+<div class="zones m" aria-hidden="true" style="border-top: 1px solid #121212"><span style="border-left: 0">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://obeliskone.app/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://obeliskone.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://obeliskone.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://obeliskone.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://obeliskone.app/en/"/>
+  </url>
+  <url>
+    <loc>https://obeliskone.app/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://obeliskone.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://obeliskone.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://obeliskone.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://obeliskone.app/en/"/>
+  </url>
+  <url>
+    <loc>https://obeliskone.app/de/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://obeliskone.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://obeliskone.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://obeliskone.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://obeliskone.app/en/"/>
+  </url>
+  <url><loc>https://obeliskone.app/impressum/</loc></url>
+  <url>
+    <loc>https://obeliskone.app/datenschutz/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://obeliskone.app/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://obeliskone.app/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://obeliskone.app/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://obeliskone.app/datenschutz/"/>
+  </url>
+  <url>
+    <loc>https://obeliskone.app/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://obeliskone.app/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://obeliskone.app/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://obeliskone.app/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://obeliskone.app/datenschutz/"/>
+  </url>
+  <url>
+    <loc>https://obeliskone.app/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://obeliskone.app/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://obeliskone.app/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://obeliskone.app/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://obeliskone.app/datenschutz/"/>
+  </url>
+</urlset>

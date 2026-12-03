@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Obelisk One</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Forum&amp;family=Golos+Text:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ECEAE4}
+a{color:#121212}a:hover{color:#E8480C}
+.m{font-family:'IBM Plex Mono',monospace}
+.f{font-family:'Forum',serif;font-weight:400}
+.tbl td,.tbl th{padding:14px 16px 14px 0;border-top:1px solid #121212;text-align:left;vertical-align:top}
+.hatch{background:repeating-linear-gradient(45deg,#E8480C 0 2px,#ECEAE4 2px 7px)}
+.zones{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.zones span{border-left:1px solid #121212;padding:3px 8px;font-size:10px;color:#5A5852}
+@media (max-width:760px){.charter-grid{grid-template-columns:minmax(0,1fr)!important}.zones{grid-template-columns:repeat(4,minmax(0,1fr))}.zones span:nth-child(n+5){display:none}}
+@media (max-width:600px){.hero-stats{grid-template-columns:minmax(0,1fr)!important}.hero-stats>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0!important;border-left:0!important;border-bottom:1px solid #121212}.hero-stats dd{margin:0!important;text-align:right}.reg-glyph{display:none!important}.ch-cell{flex-direction:row!important;flex-wrap:wrap;align-items:baseline!important;text-align:left!important;gap:6px 16px!important;padding:20px 16px!important}.ch-bar{display:none}.ch-num{flex:0 0 44px;font-size:26px!important}.ch-text{flex:1 1 0;min-width:0;font-size:17px!important}.ch-en{flex-basis:100%;padding-left:60px}.sec{padding:56px 20px!important}.navp{padding:0 20px!important}.h1{font-size:38px!important}.foot-big{font-size:30px!important}.stamp{grid-template-columns:repeat(2,minmax(0,1fr))!important}.log-elev{flex-basis:56px!important;padding-right:8px!important}.log-main{flex-basis:200px!important;padding-left:20px!important}.ph-items,.ph-tag{display:none}.ph-title{font-size:10px!important;letter-spacing:0!important}}
+</style>
+</helmet>
+<div style="background: #ECEAE4; color: #121212; font-family: 'Golos Text', system-ui, sans-serif; padding: 12px">
+<div style="border: 1px solid #121212">
+
+<div class="zones m" aria-hidden="true" style="border-bottom: 1px solid #121212"><span style="border-left: 0">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+
+<header style="border-bottom: 1px solid #121212">
+<nav class="m navp" style="max-width: 1320px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; padding: 14px 0; text-decoration: none; font-weight: 500">
+<svg width="12" height="28" viewBox="0 0 12 28" aria-hidden="true"><path d="M6 0 L8.5 4 L10 28 L2 28 L3.5 4 Z" fill="#121212"></path></svg>
+Obelisk One</a>
+<div style="display: flex; flex-wrap: wrap">
+<a href="#section" style="padding: 18px 14px; text-decoration: none">Разрез</a>
+<a href="#registry" style="padding: 18px 14px; text-decoration: none">Реестр</a>
+<a href="#charter" style="padding: 18px 14px; text-decoration: none">Устав</a>
+<a href="#log" style="padding: 18px 14px; text-decoration: none">Журнал</a>
+</div>
+</nav>
+</header>
+
+<!-- HERO / MAP -->
+<section id="top" style="border-bottom: 1px solid #121212">
+<div class="sec" style="max-width: 1320px; margin: 0 auto; padding: 72px 32px 56px; display: flex; flex-wrap: wrap; gap: 48px 56px; align-items: center">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<h1 class="f h1" style="margin: 0; font-size: clamp(44px, 5vw, 96px); line-height: 0.94; text-transform: uppercase">Одно приложение.<br>Вся твоя вселенная.</h1>
+<p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.55">Модульная экосистема, которую я строю по камню: приложения, игры и общие пространства в одном месте. Без рекламы, без магазинов приложений, данные остаются у тебя.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 16px; font-weight: 500">
+<a href="#section" style="padding: 10px 0; text-underline-offset: 5px">Как это устроено</a>
+<a href="#log" style="padding: 10px 0; text-underline-offset: 5px">Журнал стройки</a>
+</div>
+<dl class="m hero-stats" style="margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #121212; font-size: 12px">
+<div style="padding: 12px 12px 0 0"><dt style="color: #5A5852">Фаза</dt><dd style="margin: 6px 0 0">I из VI</dd></div>
+<div style="padding: 12px 12px 0 12px; border-left: 1px solid #121212"><dt style="color: #5A5852">Камней</dt><dd style="margin: 6px 0 0">{{ liveCount }} вытесаны, {{ ideaCount }} размечены</dd></div>
+<div style="padding: 12px 0 0 12px; border-left: 1px solid #121212"><dt style="color: #5A5852">Масштаб</dt><dd style="margin: 6px 0 0">1 : ∞</dd></div>
+</dl>
+</div>
+
+<figure id="plan" style="flex: 1 1 560px; max-width: 600px; margin: 0; min-width: 0">
+<div style="position: relative; width: 100%; max-width: 600px; aspect-ratio: 600 / 740">
+<svg viewBox="0 0 600 740" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%" role="img" aria-label="Обелиск в разрезе: шесть фаз, фаза I, основание, строится сейчас">
+<defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#ECEAE4"></rect><line x1="0" y1="0" x2="0" y2="7" stroke="#E8480C" stroke-width="3"></line></pattern>
+<pattern id="ground" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#121212" stroke-width="1"></line></pattern>
+</defs>
+<polygon points="130,0 170,80 90,80" fill="#121212"></polygon>
+<polygon points="90,80 170,80 175.33,186.67 84.67,186.67" fill="{{ c6 }}" stroke="#121212" stroke-width="{{ w6 }}"></polygon>
+<polygon points="84.67,186.67 175.33,186.67 180.67,293.33 79.33,293.33" fill="{{ c5 }}" stroke="#121212" stroke-width="{{ w5 }}"></polygon>
+<polygon points="79.33,293.33 180.67,293.33 186,400 74,400" fill="{{ c4 }}" stroke="#121212" stroke-width="{{ w4 }}"></polygon>
+<polygon points="74,400 186,400 191.33,506.67 68.67,506.67" fill="{{ c3 }}" stroke="#121212" stroke-width="{{ w3 }}"></polygon>
+<polygon points="68.67,506.67 191.33,506.67 196.67,613.33 63.33,613.33" fill="{{ c2 }}" stroke="#121212" stroke-width="{{ w2 }}"></polygon>
+<polygon points="63.33,613.33 196.67,613.33 202,720 58,720" fill="url(#hatch)" stroke="#121212" stroke-width="{{ w1 }}"></polygon>
+<path d="M130,0 L170,80 L202,720 L58,720 L90,80 Z" fill="none" stroke="#121212" stroke-width="1.5"></path>
+<g font-family="Forum, serif" font-size="26" text-anchor="middle" stroke-width="5" paint-order="stroke">
+<text x="130" y="142" fill="{{ n6 }}" stroke="{{ s6 }}">VI</text>
+<text x="130" y="249" fill="{{ n5 }}" stroke="{{ s5 }}">V</text>
+<text x="130" y="356" fill="{{ n4 }}" stroke="{{ s4 }}">IV</text>
+<text x="130" y="462" fill="{{ n3 }}" stroke="{{ s3 }}">III</text>
+<text x="130" y="569" fill="{{ n2 }}" stroke="{{ s2 }}">II</text>
+<text x="130" y="676" fill="#121212" stroke="#ECEAE4">I</text>
+</g>
+<line x1="0" y1="720" x2="600" y2="720" stroke="#121212" stroke-width="1.5"></line>
+<rect x="0" y="721" width="600" height="14" fill="url(#ground)"></rect>
+<path d="M22,712 L30,720 L38,712 Z" fill="#121212"></path>
+<text x="0" y="704" font-family="IBM Plex Mono, monospace" font-size="10" fill="#121212">±0.000</text>
+<text x="0" y="692" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5852">03.12.26</text>
+<line x1="20" y1="0" x2="20" y2="600" stroke="#121212" stroke-width="0.75"></line>
+<path d="M14,6 L26,-6 M14,606 L26,594" stroke="#121212" stroke-width="1"></path>
+<text transform="translate(12 300) rotate(-90)" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#121212">ВЫСОТА НЕ ОГРАНИЧЕНА</text>
+<g stroke="#121212" stroke-width="0.75" fill="#121212">
+<circle cx="182" cy="133.33" r="2.5"></circle><line x1="182" y1="133.33" x2="330" y2="133.33"></line>
+<circle cx="187" cy="240" r="2.5"></circle><line x1="187" y1="240" x2="330" y2="240"></line>
+<circle cx="193" cy="346.67" r="2.5"></circle><line x1="193" y1="346.67" x2="330" y2="346.67"></line>
+<circle cx="198" cy="453.33" r="2.5"></circle><line x1="198" y1="453.33" x2="330" y2="453.33"></line>
+<circle cx="203" cy="560" r="2.5"></circle><line x1="203" y1="560" x2="330" y2="560"></line>
+<circle cx="209" cy="666.67" r="2.5"></circle><line x1="209" y1="666.67" x2="330" y2="666.67"></line>
+</g>
+</svg>
+<sc-for list="{{ phases }}" as="p" hint-placeholder-count="6">
+<button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="position: absolute; left: 57%; width: 43%; top: {{ p.top }}; display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0 0 6px; border: 0; background: transparent; text-align: left; font: inherit; color: #121212; cursor: pointer">
+<span class="m ph-title" style="display: flex; align-items: center; gap: 10px; height: 22px; font-size: 12px; line-height: 1; text-transform: uppercase; letter-spacing: 0.05em">
+<span style="font-weight: 500; text-decoration: {{ p.deco }}; text-underline-offset: 4px">Фаза {{ p.n }}. {{ p.t }}</span>
+<span class="ph-tag" style="padding: 2px 6px; background: {{ p.tagBg }}; border: 1px solid {{ p.tagLine }}">{{ p.status }}</span>
+</span>
+<span class="ph-items" style="font-size: 13px; line-height: 1.45; color: {{ p.ink }}">{{ p.items }}</span>
+</button>
+</sc-for>
+</div>
+<figcaption class="m" style="margin-top: 16px; font-size: 11px; color: #5A5852">Рис. 1. Карта разработки. Строится снизу вверх, штриховкой отмечен текущий этап. Нажми на фазу, чтобы выделить её.</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- CROSS-SECTION -->
+<section id="section" style="border-bottom: 1px solid #121212">
+<div class="sec" style="max-width: 1320px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px">
+<h2 class="f" style="margin: 0; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; text-transform: uppercase">Разрез платформы</h2>
+<p style="margin: 0; max-width: 460px; font-size: 15px; line-height: 1.55; color: #3A3935">Приложения стоят на общих слоях. Каждый новый камень не строит фундамент заново, а опирается на то, что уже есть.</p>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #121212">
+<div style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #121212">
+<div class="m" style="flex: 0 0 200px; padding: 16px 16px 16px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; display: flex; flex-direction: column; gap: 4px"><span>Слой 5</span><span style="color: #5A5852">Приложения</span><span style="color: #5A5852; text-transform: none; letter-spacing: 0">{{ liveCount }} вытесаны, {{ ideaCount }} размечены</span></div>
+<div style="flex: 1 1 320px; padding: 20px 0 0 12px; border-left: 1px solid #121212; display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end">
+<sc-for list="{{ stones }}" as="s" hint-placeholder-count="12">
+<span style="padding: {{ s.pad }}; font-size: 13px; font-weight: 500; background: {{ s.bg }}; color: {{ s.ink }}; border: 1px {{ s.border }} #121212">{{ s.n }}</span>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #121212">
+<div class="m" style="flex: 0 0 200px; padding: 16px 16px 16px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; display: flex; flex-direction: column; gap: 4px"><span>Слой 4</span><span style="color: #5A5852">Obelisk Spaces</span></div>
+<div style="flex: 1 1 320px; display: flex; flex-wrap: wrap; font-size: 14px">
+<span style="flex: 1 1 140px; padding: 16px 12px; border-left: 1px solid #121212; display: flex; flex-direction: column; gap: 6px"><span>Семья</span><span class="m" style="font-size: 11px; color: #5A5852">Home, календарь, галерея</span></span>
+<span style="flex: 1 1 140px; padding: 16px 12px; border-left: 1px solid #121212; display: flex; flex-direction: column; gap: 6px"><span>Друзья</span><span class="m" style="font-size: 11px; color: #5A5852">Story, Party, игры</span></span>
+<span style="flex: 1 1 140px; padding: 16px 12px; border-left: 1px solid #121212; display: flex; flex-direction: column; gap: 6px"><span>Сообщество</span><span class="m" style="font-size: 11px; color: #5A5852">Universe, Общий обелиск</span></span>
+<span style="flex: 1 1 140px; padding: 16px 12px; border-left: 1px solid #121212; display: flex; flex-direction: column; gap: 6px"><span>Вход по приглашению</span><span class="m" style="font-size: 11px; color: #5A5852">роли и разрешения</span></span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #121212">
+<div class="m" style="flex: 0 0 200px; padding: 16px 16px 16px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; display: flex; flex-direction: column; gap: 4px"><span>Слой 3</span><span style="color: #5A5852">Obelisk ID</span></div>
+<div style="flex: 1 1 320px; padding: 16px 12px; border-left: 1px solid #121212; font-size: 14px; display: flex; flex-direction: column; gap: 6px"><span>Один аккаунт. Каждое приложение видит только то, что ему разрешено.</span><span class="m" style="font-size: 11px; color: #5A5852">профиль, сессии, приватность, экспорт и удаление данных</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #121212">
+<div class="m" style="flex: 0 0 200px; padding: 16px 16px 16px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; display: flex; flex-direction: column; gap: 4px"><span>Слой 2</span><span style="color: #5A5852">Obelisk Core</span></div>
+<div class="m" style="flex: 1 1 320px; display: flex; flex-wrap: wrap; font-size: 12px">
+<sc-for list="{{ core }}" as="c" hint-placeholder-count="7"><span style="flex: 1 1 110px; padding: 16px 12px; border-left: 1px solid #121212">{{ c }}</span></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #121212">
+<div class="m" style="flex: 0 0 200px; padding: 16px 16px 16px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; display: flex; flex-direction: column; gap: 4px"><span>Слой 1, строится</span><span style="color: #5A5852">Основание</span></div>
+<div class="hatch" style="flex: 1 1 320px; padding: 14px 12px; border-left: 1px solid #121212">
+<span class="m" style="background: #ECEAE4; padding: 4px 8px; font-size: 12px; line-height: 2">PWA в браузере: iOS, Android, macOS, Windows, Linux</span>
+</div>
+</div>
+</div>
+<p class="m" style="margin: 0; font-size: 11px; color: #5A5852">Рис. 2. Разрез. Залитые камни вытесаны, пунктирные размечены.</p>
+</div>
+</section>
+
+<!-- REGISTRY -->
+<section id="registry" style="border-bottom: 1px solid #121212">
+<div class="sec" style="max-width: 1320px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 class="f" style="margin: 0; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; text-transform: uppercase">Реестр камней</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3935; max-width: 460px">Каждое приложение занесено в реестр под своим номером. Вытесанные уже работают, размеченные ждут своей очереди.</p>
+</div>
+<div role="group" aria-label="Фильтр реестра" style="display: flex; flex-wrap: wrap">
+<sc-for list="{{ filters }}" as="b" hint-placeholder-count="3">
+<button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" class="m" style="margin-left: -1px; min-height: 44px; padding: 0 16px; border: 1px solid #121212; border-radius: 0; background: {{ b.bg }}; color: {{ b.ink }}; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer">{{ b.label }} ({{ b.count }})</button>
+</sc-for>
+</div>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #121212">
+<sc-for list="{{ apps }}" as="a" hint-placeholder-count="12">
+<li style="border-bottom: 1px solid #121212; padding: 20px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
+<span class="m" style="flex: 0 0 64px; font-size: 12px; color: #5A5852">{{ a.code }}</span>
+<span class="reg-glyph" aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: flex-end; width: 20px; height: 32px"><span style="width: 20px; height: {{ a.gh }}; background: {{ a.gbg }}; border: 1px {{ a.gborder }} #121212; box-sizing: border-box"></span></span>
+<span class="f" style="flex: 1 1 240px; font-size: 28px; line-height: 1.1; text-transform: uppercase">{{ a.n }}</span>
+<span style="flex: 2 1 260px; font-size: 15px; line-height: 1.5; color: #3A3935">{{ a.d }}</span>
+<span class="m" style="flex: 1 1 150px; font-size: 12px; color: #3A3935">{{ a.link }}</span>
+<span style="flex: 0 0 104px; display: flex; justify-content: flex-end"><span class="m" style="padding: 5px 9px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; background: {{ a.tbg }}; color: {{ a.tink }}; border: 1px {{ a.gborder }} #121212">{{ a.status }}</span></span>
+</li>
+</sc-for>
+</ol>
+<p class="m" style="margin: 0; font-size: 11px; color: #5A5852">Показано {{ shown }} из {{ total }}. Высота значка показывает камень в разрезе платформы.</p>
+</div>
+</section>
+
+<!-- CHARTER as inscription -->
+<section id="charter" style="background: #121212; color: #ECEAE4">
+<div class="sec" style="max-width: 1180px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; align-items: center; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<h2 class="f" style="margin: 0; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; text-transform: uppercase">Устав обелиска</h2>
+<p class="m" style="margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.2em; color: #A8A59D">Девять статей, высеченных 03.12.2026</p>
+</div>
+<div style="width: 100%; border: 1px solid #4A4944; padding: 6px">
+<ol class="charter-grid" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #4A4944; border-left: 1px solid #4A4944">
+<sc-for list="{{ rules }}" as="r" hint-placeholder-count="9">
+<li class="ch-cell" style="border-right: 1px solid #4A4944; border-bottom: 1px solid #4A4944; padding: 36px 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<span class="f ch-num" style="font-size: 40px; line-height: 1; color: #ECEAE4">{{ r.i }}</span>
+<span class="ch-bar" style="width: 24px; height: 1px; background: #ECEAE4"></span>
+<span class="f ch-text" style="font-size: 22px; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.03em">{{ r.d }}</span>
+<span class="m ch-en" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #A8A59D">{{ r.t }}</span>
+</li>
+</sc-for>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- LOG -->
+<section id="log">
+<div class="sec" style="max-width: 1320px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 class="f" style="margin: 0; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; text-transform: uppercase">Журнал стройки</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3935; max-width: 460px">Каждая запись поднимает отметку. Журнал растёт снизу вверх, как и сам обелиск.</p>
+</div>
+<p class="m" style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em"><span>■ сделано</span><span>□ дальше</span></p>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+
+<li style="display: flex; flex-wrap: wrap">
+<span class="m log-elev" style="flex: 0 0 96px; padding: 30px 16px 0 0; font-size: 12px; text-align: right; color: #5A5852">+0.003</span>
+<div class="log-main" style="flex: 1 1 280px; min-width: 0; position: relative; border-left: 1px dashed #121212; padding: 24px 0 32px 32px; display: flex; flex-wrap: wrap; gap: 8px 32px">
+<span aria-hidden="true" style="position: absolute; left: -7px; top: 31px; width: 12px; height: 12px; background: #ECEAE4; border: 1px dashed #121212"></span>
+<span class="m" style="flex: 0 0 120px; font-size: 12px; line-height: 1.6; color: #5A5852">Скоро<br>Фаза I</span>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 8px; color: #5A5852">
+<span class="m" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em">□ дальше</span>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; line-height: 1.25">Прототип рабочего стола</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Первый экран Obelisk One: подключённые приложения и свободные места для новых.</p>
+</div>
+</div>
+</li>
+
+<li style="display: flex; flex-wrap: wrap">
+<span class="m log-elev" style="flex: 0 0 96px; padding: 30px 16px 0 0; font-size: 12px; text-align: right">+0.002</span>
+<div class="log-main" style="flex: 1 1 280px; min-width: 0; position: relative; border-left: 1px solid #121212; padding: 24px 0 32px 32px; display: flex; flex-wrap: wrap; gap: 8px 32px; border-top: 1px solid #121212">
+<span aria-hidden="true" style="position: absolute; left: -7px; top: 31px; width: 12px; height: 12px; background: #121212"></span>
+<span class="m" style="flex: 0 0 120px; font-size: 12px; line-height: 1.6">03.12.2026<br><span style="color: #5A5852">Фаза I</span></span>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 8px">
+<span class="m" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em">■ сделано</span>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; line-height: 1.25">Нарисован макет сайта</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3935">Чертёжный стиль, карта разработки в виде обелиска, разрез платформы, реестр камней и этот журнал.</p>
+</div>
+</div>
+</li>
+
+<li style="display: flex; flex-wrap: wrap">
+<span class="m log-elev" style="flex: 0 0 96px; padding: 30px 16px 0 0; font-size: 12px; text-align: right">+0.001</span>
+<div class="log-main" style="flex: 1 1 280px; min-width: 0; position: relative; border-left: 1px solid #121212; padding: 24px 0 32px 32px; display: flex; flex-wrap: wrap; gap: 8px 32px; border-top: 1px solid #121212">
+<span aria-hidden="true" style="position: absolute; left: -7px; top: 31px; width: 12px; height: 12px; background: #121212"></span>
+<span class="m" style="flex: 0 0 120px; font-size: 12px; line-height: 1.6">03.12.2026<br><span style="color: #5A5852">Фаза I</span></span>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 8px">
+<span class="m" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em">■ сделано</span>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; line-height: 1.25">Заложен первый камень: Product Vision</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3935">Описал концепцию, принципы и шесть фаз развития.</p>
+</div>
+</div>
+</li>
+
+<li style="display: flex; flex-wrap: wrap; align-items: stretch">
+<span class="m log-elev" style="flex: 0 0 96px; padding: 14px 16px 0 0; font-size: 12px; text-align: right; font-weight: 500">±0.000</span>
+<div class="log-main" style="flex: 1 1 280px; min-width: 0; border-top: 2px solid #121212; display: flex; flex-direction: column">
+<div class="m" style="padding: 12px 0 12px 32px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em">Начало стройки</div>
+<div class="hatch" style="height: 14px"></div>
+</div>
+</li>
+</ol>
+</div>
+</section>
+
+<!-- FOOTER with title block -->
+<footer style="background: #121212; color: #ECEAE4">
+<div class="sec" style="max-width: 1320px; margin: 0 auto; padding: 80px 32px 32px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 48px">
+<p class="f foot-big" style="flex: 999 1 520px; margin: 0; font-size: clamp(32px, 4vw, 64px); line-height: 1; text-transform: uppercase">Build independently.<br>Connect everything.</p>
+<dl class="m stamp" style="flex: 1 1 380px; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #5A5852; border-left: 1px solid #5A5852; font-size: 11px">
+<sc-for list="{{ stamp }}" as="s" hint-placeholder-count="8">
+<div style="padding: 10px; border-right: 1px solid #5A5852; border-bottom: 1px solid #5A5852"><dt style="color: #A8A59D">{{ s.k }}</dt><dd style="margin: 4px 0 0">{{ s.v }}</dd></div>
+</sc-for>
+</dl>
+</div>
+</footer>
+
+<div class="zones m" aria-hidden="true" style="border-top: 1px solid #121212"><span style="border-left: 0">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6300}}'>
+class Component extends DCLogic {
+renderVals() {
+const tops = [133.33, 240, 346.67, 453.33, 560, 666.67].map((y) => 'calc(' + (y / 7.4).toFixed(2) + '% - 25px)');
+const sel = (this.state && this.state.sel) || 'I';
+const num = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V', 6: 'VI' };
+const stoneVals = {};
+for (let k = 1; k <= 6; k++) {
+  const on = sel === num[k];
+  stoneVals['c' + k] = on ? '#121212' : '#ECEAE4';
+  stoneVals['w' + k] = on ? 2.5 : 1;
+  stoneVals['n' + k] = on ? '#ECEAE4' : '#121212';
+  stoneVals['s' + k] = on ? '#121212' : '#ECEAE4';
+}
+const phases = [
+  ['VI','Платформа','Obelisk SDK, документация, открытие для разработчиков'],
+  ['V','Расширение','Новые приложения и связи между модулями'],
+  ['IV','Пространства','Личные и общие пространства, приглашения, роли'],
+  ['III','Интеграция','Перенос существующих проектов с их данными'],
+  ['II','Ядро','Obelisk ID, разрешения, реестр приложений'],
+  ['I','Основание','Рабочий стол, каталог, дизайн-система, PWA']
+].map(([n, t, items], k) => ({ n, t, items, top: tops[k],
+  on: sel === n, pick: () => this.setState({ sel: n }),
+  deco: sel === n ? 'underline' : 'none', ink: sel === n ? '#121212' : '#5A5852',
+  status: n === 'I' ? 'строится' : 'далее',
+  tagBg: n === 'I' ? '#E8480C' : 'transparent',
+  tagLine: n === 'I' ? '#E8480C' : '#A9A59C' }));
+const list = [
+  ['Obelisk Comics','Comics','Личная библиотека комиксов','связь со Story',1],
+  ['Obelisk Home','Home','Цифровой помощник для семьи','живёт в пространствах',1],
+  ['Общий обелиск','Общий обелиск','Коллективная социальная игра','живёт в пространствах',1],
+  ['Obelisk Music','Music','Музыкальный клиент, родом из терминала','',1],
+  ['Obelisk Universe','Universe','Свои вымышленные вселенные','связь со Story',0],
+  ['Obelisk Story','Story','Истории, которые пишут вместе','связь с Universe и Comics',0],
+  ['Obelisk Local','Local','Локальная социальная сеть','живёт в пространствах',0],
+  ['Obelisk Party','Party','Совместные мини-игры','живёт в пространствах',0],
+  ['Obelisk Capsule','Capsule','Цифровые капсулы времени','живёт в пространствах',0],
+  ['Obelisk Galaxy','Galaxy','Интерактивная карта знаний','',0],
+  ['Obelisk Artifact','Artifact','Цифровые паспорта вещей','связь с Museum',0],
+  ['Obelisk Museum','Museum','Личные виртуальные музеи','связь с Artifact',0]
+];
+const filter = (this.state && this.state.filter) || 'all';
+const ghs = ['26px','18px','32px','22px'];
+const all = list.map(([n, s, d, link, e], k) => ({ e, code: 'OB-' + String(k + 1).padStart(2, '0'), n, d, link,
+  gh: ghs[k % 4], gbg: e ? '#121212' : 'transparent', gborder: e ? 'solid' : 'dashed',
+  status: e ? 'вытесан' : 'размечен', tbg: e ? '#121212' : 'transparent', tink: e ? '#ECEAE4' : '#121212' }));
+const apps = all.filter((a) => filter === 'all' || (filter === 'live' ? a.e : !a.e));
+const liveCount = all.filter((a) => a.e).length;
+const ideaCount = all.length - liveCount;
+const filters = [['all','Все',all.length],['live','Вытесаны',liveCount],['idea','Размечены',ideaCount]].map(([id, label, count]) => ({
+  label, count, on: filter === id, bg: filter === id ? '#121212' : 'transparent', ink: filter === id ? '#ECEAE4' : '#121212',
+  pick: () => this.setState({ filter: id }) }));
+const shown = apps.length;
+const pads = ['22px 16px 10px','14px 16px 10px','30px 16px 10px','18px 16px 10px'];
+const stones = list.map(([n, s, d, link, e], k) => ({ n: s, pad: pads[k % 4],
+  bg: e ? '#121212' : 'transparent', ink: e ? '#ECEAE4' : '#121212', border: e ? 'solid' : 'dashed' }));
+const core = ['Аутентификация','Права','Уведомления','Хранилище','Поиск','Синхронизация','События'];
+const rules = [
+  ['Modular First','Каждое приложение живёт само по себе'],
+  ['Web First','Открывается в браузере, без магазинов'],
+  ['Privacy First','Данные принадлежат тебе'],
+  ['Local First','Работает без сети, где это возможно'],
+  ['User First','Удобство важнее вовлечённости'],
+  ['Freedom of Choice','Ты сам собираешь свою среду'],
+  ['Minimalism','Один чистый язык для всего'],
+  ['Accessibility','Главное бесплатно'],
+  ['No Advertising','Никакой рекламы. Никогда']
+].map(([t, d], k) => ({ i: ['I','II','III','IV','V','VI','VII','VIII','IX'][k], t, d }));
+const stamp = [['Проект','Obelisk One'],['Студия','Obelisk Labs'],['Стадия','Фаза I'],['Масштаб','1 : ∞'],
+  ['Разраб.','Daniel Temkin'],['Дата','03.12.2026'],['Лист','1'],['Листов','∞']].map(([k, v]) => ({ k, v }));
+return { ...stoneVals, liveCount, ideaCount, total: all.length, phases, apps, filters, shown, stones, core, rules, stamp };
+}
+}
+</script>
+</body>
+</html>
