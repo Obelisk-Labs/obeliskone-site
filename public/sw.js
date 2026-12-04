@@ -1,23 +1,18 @@
 const CACHE_PREFIX = 'obelisk-one-';
-const CACHE_VERSION = 'b49eb92a105b582b';
+const CACHE_VERSION = '570c22fdf8a9af68';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const HOME = '/';
 const LANGUAGE_HOMES = [HOME, '/en/', '/de/'];
-const MANIFESTS = LANGUAGE_HOMES.map((home) => `${home}manifest.webmanifest`);
 const OFFLINE_FILES = [
   ...LANGUAGE_HOMES,
-  ...MANIFESTS,
   '/privacy/',
   '/en/privacy/',
   '/datenschutz/',
   '/assets/js/boot.js?v=82cb13b04f71',
-  '/assets/css/style.css?v=61199005f08f',
+  '/assets/css/style.css?v=42b03520a033',
   '/assets/js/app.js?v=2415534bbf29',
   '/assets/icons/favicon.svg',
   '/assets/icons/apple-touch-icon.png',
-  '/assets/icons/icon-192.png',
-  '/assets/icons/icon-512.png',
-  '/assets/icons/icon-maskable-512.png',
   '/assets/fonts/forum-cyrillic-400.woff2',
   '/assets/fonts/forum-latin-400.woff2',
   '/assets/fonts/golos-text-cyrillic-400.woff2',
@@ -99,7 +94,7 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(serveNavigation(request));
-  } else if (url.pathname.startsWith('/assets/') || MANIFESTS.includes(url.pathname)) {
+  } else if (url.pathname.startsWith('/assets/')) {
     event.respondWith(serveAsset(request));
   }
 });

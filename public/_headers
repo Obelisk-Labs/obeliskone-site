@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
@@ -32,13 +32,4 @@
   Cache-Control: no-cache
 
 /sw.js
-  Cache-Control: no-cache
-
-/manifest.webmanifest
-  Cache-Control: no-cache
-
-/en/manifest.webmanifest
-  Cache-Control: no-cache
-
-/de/manifest.webmanifest
   Cache-Control: no-cache

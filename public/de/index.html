@@ -29,14 +29,13 @@
   <meta name="twitter:image:alt" content="Obelisk One">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-  <link rel="manifest" href="/de/manifest.webmanifest">
   <link rel="preload" href="/assets/fonts/forum-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/golos-text-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/golos-text-latin-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-500.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/js/boot.js?v=82cb13b04f71"></script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=61199005f08f">
+  <link rel="stylesheet" href="/assets/css/style.css?v=42b03520a033">
   <script src="/assets/js/app.js?v=2415534bbf29" defer></script>
 </head>
 <body>
@@ -50,6 +49,10 @@
         <a href="#top" class="brand">
           <svg class="brand-mark" width="12" height="28" viewBox="0 0 12 28" aria-hidden="true"><path d="M6 0 L8.5 4 L10 28 L2 28 L3.5 4 Z"></path></svg>
           <span class="link-label">Obelisk One</span>
+        </a>
+        <a href="https://me.obeliskone.app/" class="nav-open" aria-label="Obelisk One öffnen">
+          <span class="link-label nav-open-full">Obelisk One öffnen</span>
+          <span class="link-label nav-open-short">Öffnen</span>
         </a>
         <div class="nav-links">
           <a href="#section"><span class="link-label">Querschnitt</span></a>
@@ -72,6 +75,10 @@
           <div class="hero-copy">
             <h1 id="hero-title" class="display-type hero-title">Eine App.<br>Dein ganzes Universum.</h1>
             <p class="hero-description">Ein modulares Ökosystem, das ich Stein für Stein baue: Apps, Spiele und gemeinsame Räume an einem Ort. Ohne Werbung, ohne App-Stores, deine Daten bleiben bei dir.</p>
+            <div class="hero-action">
+              <a class="mono hero-open" href="https://me.obeliskone.app/">Obelisk One öffnen</a>
+              <p class="caption">Läuft im Browser, ohne Anmeldung. Deine Daten bleiben auf deinem Gerät</p>
+            </div>
             <div class="hero-links">
               <a href="#section"><span class="link-label">So funktioniert es</span></a>
               <a href="#log"><span class="link-label">Bautagebuch</span></a>
@@ -86,7 +93,7 @@
           <figure id="plan" class="plan">
             <div class="plan-drawing">
               <span class="plan-start" aria-hidden="true"></span>
-              <svg viewBox="0 0 600 740" role="img" aria-label="Obelisk im Schnitt: sechs Phasen, das Fundament, Phase I, ist gerade im Bau">
+              <svg viewBox="0 0 600 740" role="img" aria-label="Obelisk im Schnitt: sechs Phasen, das Fundament, Phase I, ist gestartet">
                 <defs>
                   <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                     <rect width="7" height="7" class="svg-paper"></rect>
@@ -201,13 +208,16 @@
                 <span class="phase-description">Obelisk ID, Berechtigungen, App-Register</span>
               </button>
 
-              <button type="button" data-phase="I" aria-pressed="true" class="phase">
-                <span class="mono phase-title">
-                  <span class="phase-name">Phase I. Fundament</span>
-                  <span class="phase-tag">im Bau</span>
-                </span>
-                <span class="phase-description">Desktop, Katalog, Designsystem, PWA</span>
-              </button>
+              <div class="phase phase-foundation">
+                <button type="button" data-phase="I" aria-pressed="true" class="phase-control">
+                  <span class="mono phase-title">
+                    <span class="phase-name">Phase I. Fundament</span>
+                    <span class="phase-tag phase-status">gestartet</span>
+                  </span>
+                  <span class="phase-description">Desktop, Katalog, Designsystem, PWA</span>
+                </button>
+                <a class="mono phase-open" href="https://me.obeliskone.app/" aria-label="Obelisk One öffnen"><span class="link-label">Öffnen</span></a>
+              </div>
 
             </div>
             <figcaption class="mono caption plan-caption">Abb. 1. Entwicklungsplan. Gebaut wird von unten nach oben, die Schraffur markiert die aktuelle Phase. Klicke auf eine Phase, um sie hervorzuheben. <button class="plan-replay" type="button">Neu zeichnen</button></figcaption>
@@ -265,7 +275,7 @@
               </div>
             </div>
             <div class="layer">
-              <div class="mono layer-label"><span>Schicht 1, im Bau</span><span class="muted">Fundament</span></div>
+              <div class="mono layer-label"><span>Schicht 1, gestartet</span><span class="muted">Fundament</span></div>
               <div class="hatch layer-content layer-base">
                 <span class="mono">PWA im Browser: iOS, Android, macOS, Windows, Linux</span>
               </div>

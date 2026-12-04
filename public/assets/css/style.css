@@ -146,7 +146,8 @@ button:focus-visible {
   box-shadow: 0 0 0 3px var(--paper);
 }
 
-.filter:focus-visible {
+.filter:focus-visible,
+.hero-open:focus-visible {
   outline-color: var(--ink);
   position: relative;
   z-index: 1;
@@ -223,6 +224,18 @@ button:focus-visible {
 }
 
 .brand-mark { fill: currentColor; }
+
+.nav-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-inline-start: auto;
+  padding-inline: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.nav-open-short { display: none; }
 
 .nav-links {
   display: flex;
@@ -331,6 +344,19 @@ button:focus-visible {
   line-height: 1.55;
 }
 
+.hero-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.hero-open {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
 .hero-links {
   display: flex;
   flex-wrap: wrap;
@@ -412,6 +438,10 @@ button:focus-visible {
   top: calc(var(--phase-height) - 25px);
   left: 57%;
   width: 43%;
+}
+
+.phase,
+.phase-control {
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -430,7 +460,22 @@ button:focus-visible {
 [data-phase="IV"] { --phase-height: 46.85%; }
 [data-phase="III"] { --phase-height: 61.26%; }
 [data-phase="II"] { --phase-height: 75.68%; }
-[data-phase="I"] { --phase-height: 90.09%; }
+
+.phase-foundation {
+  --phase-height: 90.09%;
+  gap: 0;
+  cursor: auto;
+}
+
+.phase-control { gap: 6px; }
+
+.phase-open {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 24px;
+  font-size: 12px;
+}
 
 .phase-title {
   display: flex;
@@ -453,19 +498,14 @@ button:focus-visible {
   border: 1px solid var(--tag-line);
 }
 
-[data-phase="I"] .phase-tag {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
 .phase-description {
   font-size: 13px;
   line-height: 1.45;
   color: var(--muted);
 }
 
-.phase[aria-pressed="true"] .phase-name { text-decoration: underline; }
-.phase[aria-pressed="true"] .phase-description { color: var(--ink); }
+[data-phase][aria-pressed="true"] .phase-name { text-decoration: underline; }
+[data-phase][aria-pressed="true"] .phase-description { color: var(--ink); }
 .plan-caption { margin-top: 16px; }
 
 /* Разрез платформы */
@@ -578,9 +618,9 @@ button:focus-visible {
   flex-wrap: wrap;
 }
 
-.filter {
+.filter,
+.hero-open {
   min-height: 44px;
-  margin-left: -1px;
   padding: 0 16px;
   border: var(--rule);
   border-radius: 0;
@@ -592,7 +632,11 @@ button:focus-visible {
   cursor: pointer;
 }
 
+.filter { margin-left: -1px; }
+
 .filter[aria-pressed="true"],
+.hero-open,
+.phase-status,
 [data-e="1"] .registry-badge,
 [data-e="1"] .registry-glyph > span {
   background: var(--ink);
@@ -968,6 +1012,11 @@ button:focus-visible {
 @media (max-width: 600px) {
   :root { --gutter: 20px; }
 
+  .nav-open { padding-inline-end: 0; }
+  .nav-open-full { display: none; }
+  .nav-open-short { display: inline; }
+  .nav-links { flex-basis: 100%; }
+
   .section-inner { padding-block: 56px; }
   .hero-title { font-size: 38px; }
 
@@ -989,7 +1038,7 @@ button:focus-visible {
   }
 
   .phase-description,
-  .phase-tag {
+  .phase-tag:not(.phase-status) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1004,6 +1053,14 @@ button:focus-visible {
     font-size: 10px;
     letter-spacing: 0;
   }
+
+  .phase-foundation .phase-title {
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    height: auto;
+  }
+
+  .phase-control { padding-bottom: 0; }
 
   .registry-glyph { display: none; }
 
@@ -1232,7 +1289,7 @@ button:focus-visible {
   .has-motion .is-selected + :is(.course-overlay, .numeral-overlay) { opacity: 1; }
 
   .motion-ready .phase-name { position: relative; }
-  .motion-ready .phase[aria-pressed="true"] .phase-name { text-decoration: none; }
+  .motion-ready [data-phase][aria-pressed="true"] .phase-name { text-decoration: none; }
 
   .has-motion .phase-underline {
     position: absolute;
@@ -1245,32 +1302,13 @@ button:focus-visible {
     transition: clip-path var(--phase-transition);
   }
 
-  .has-motion .phase[aria-pressed="true"] .phase-underline {
+  .has-motion [data-phase][aria-pressed="true"] .phase-underline {
     clip-path: inset(-2px 0 -7px 0);
   }
 
   .has-motion .instant-phase :is(.course-overlay, .numeral-overlay, .phase-underline) {
     transition: none;
   }
-}
-
-@media (prefers-reduced-motion: no-preference) and (min-width: 601px) {
-  .has-motion [data-phase="I"] .phase-tag {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-  }
-
-  .has-motion .is-drawn [data-phase="I"] .phase-tag::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0 0 -10px;
-    background: repeating-linear-gradient(45deg, rgb(236 234 228 / 0.16) 0 2px, transparent 2px 7px);
-    animation: slide-hatch 6s linear infinite paused;
-  }
-
-  .has-motion .hatch-in-view [data-phase="I"] .phase-tag::before { animation-play-state: running; }
 }
 
 /* Слои и камни, устав, ось журнала */
