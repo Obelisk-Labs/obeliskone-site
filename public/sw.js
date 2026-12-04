@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'obelisk-one-';
-const CACHE_VERSION = '570c22fdf8a9af68';
+const CACHE_VERSION = 'fc12bf0283e36c28';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const HOME = '/';
 const LANGUAGE_HOMES = [HOME, '/en/', '/de/'];
