@@ -107,21 +107,32 @@
 }
 
 :root {
-  --paper: #ECEAE4;
-  --ink: #121212;
+  color-scheme: light dark;
+  --paper: light-dark(#ECEAE4, #0E0E0D);
+  --ink: light-dark(#121212, #ECEAE4);
   --accent: #E8480C;
-  --muted: #5A5852;
-  --secondary: #3A3935;
-  --dark-line: #4A4944;
-  --dark-muted: #A8A59D;
-  --dark-secondary: #B8B5AD;
-  --tag-line: #A9A59C;
+  --muted: light-dark(#5A5852, #A3A098);
+  --secondary: light-dark(#3A3935, #C9C6BE);
+  --tag-line: light-dark(#A9A59C, #6B6963);
+  --panel-bg: light-dark(#121212, #1A1A18);
+  --panel-text: #ECEAE4;
+  --panel-line: light-dark(#4A4944, #68665F);
+  --panel-muted: light-dark(#A8A59D, #A3A098);
+  --panel-secondary: light-dark(#B8B5AD, #C9C6BE);
+  --panel-stamp-line: light-dark(var(--muted), var(--panel-line));
   --font-display: 'Forum', serif;
   --font-body: 'Golos Text', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
   --rule: 1px solid var(--ink);
   --gutter: 32px;
   --content-width: 1320px;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; }
 }
 
 body {
@@ -153,6 +164,8 @@ button:focus-visible {
   z-index: 1;
 }
 
+.skip-link:focus-visible { outline-color: var(--ink); }
+
 .skip-link {
   position: absolute;
   top: 16px;
@@ -179,8 +192,17 @@ button:focus-visible {
 .sheet { border: var(--rule); }
 
 .dark-panel {
-  background: var(--ink);
-  color: var(--paper);
+  position: relative;
+  background: var(--panel-bg);
+  color: var(--panel-text);
+}
+
+.dark-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-block: 1px solid light-dark(transparent, var(--panel-line));
+  pointer-events: none;
 }
 
 .hatch {
@@ -258,6 +280,27 @@ button:focus-visible {
 }
 
 .language-links a[aria-current="true"] .link-label::after { display: none; }
+
+.theme-toggle {
+  align-self: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.theme-toggle:not([hidden]) {
+  display: grid;
+  place-items: center;
+}
+
+.theme-toggle [data-icon] { display: none; }
+:root:not([data-theme]) .theme-toggle [data-icon="system"],
+:root[data-theme="light"] .theme-toggle [data-icon="light"],
+:root[data-theme="dark"] .theme-toggle [data-icon="dark"] { display: inline; }
 
 :is(html[lang="en"], html[lang="de"]) main {
   hyphens: auto;
@@ -746,20 +789,20 @@ button:focus-visible {
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: var(--dark-muted);
+  color: var(--panel-muted);
 }
 
 .charter-frame {
   width: 100%;
   padding: 6px;
-  border: 1px solid var(--dark-line);
+  border: 1px solid var(--panel-line);
 }
 
 .charter-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--dark-line);
-  border-left: 1px solid var(--dark-line);
+  border-top: 1px solid var(--panel-line);
+  border-left: 1px solid var(--panel-line);
 }
 
 .charter-cell {
@@ -768,8 +811,8 @@ button:focus-visible {
   align-items: center;
   gap: 14px;
   padding: 36px 24px 32px;
-  border-right: 1px solid var(--dark-line);
-  border-bottom: 1px solid var(--dark-line);
+  border-right: 1px solid var(--panel-line);
+  border-bottom: 1px solid var(--panel-line);
   text-align: center;
 }
 
@@ -781,7 +824,7 @@ button:focus-visible {
 .charter-rule {
   width: 24px;
   height: 1px;
-  background: var(--paper);
+  background: var(--panel-text);
 }
 
 .charter-text {
@@ -795,7 +838,7 @@ button:focus-visible {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--dark-muted);
+  color: var(--panel-muted);
 }
 
 /* Журнал стройки */
@@ -940,18 +983,18 @@ button:focus-visible {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
-  border-top: 1px solid var(--muted);
-  border-left: 1px solid var(--muted);
+  border-top: 1px solid var(--panel-stamp-line);
+  border-left: 1px solid var(--panel-stamp-line);
   font-size: 11px;
 }
 
 .stamp > div {
   padding: 10px;
-  border-right: 1px solid var(--muted);
-  border-bottom: 1px solid var(--muted);
+  border-right: 1px solid var(--panel-stamp-line);
+  border-bottom: 1px solid var(--panel-stamp-line);
 }
 
-.stamp dt { color: var(--dark-muted); }
+.stamp dt { color: var(--panel-muted); }
 .stamp dd { margin: 4px 0 0; }
 
 .footer-legal {
@@ -962,7 +1005,7 @@ button:focus-visible {
   max-width: calc(100% - 2 * var(--gutter));
   gap: 16px;
   font-size: 11px;
-  color: var(--dark-secondary);
+  color: var(--panel-secondary);
 }
 
 .footer-legal a { padding-block: 5px; }

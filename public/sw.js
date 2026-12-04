@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'obelisk-one-';
-const CACHE_VERSION = 'fc12bf0283e36c28';
+const CACHE_VERSION = '7c1191f99316a642';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const HOME = '/';
 const LANGUAGE_HOMES = [HOME, '/en/', '/de/'];
@@ -8,9 +8,9 @@ const OFFLINE_FILES = [
   '/privacy/',
   '/en/privacy/',
   '/datenschutz/',
-  '/assets/js/boot.js?v=82cb13b04f71',
-  '/assets/css/style.css?v=42b03520a033',
-  '/assets/js/app.js?v=2415534bbf29',
+  '/assets/js/boot.js?v=064f3d758905',
+  '/assets/css/style.css?v=98e952172db1',
+  '/assets/js/app.js?v=52eecc7e4fcc',
   '/assets/icons/favicon.svg',
   '/assets/icons/apple-touch-icon.png',
   '/assets/fonts/forum-cyrillic-400.woff2',

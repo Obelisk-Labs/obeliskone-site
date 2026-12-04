@@ -5,12 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Impressum | Obelisk One</title>
   <meta name="description" content="Angaben zum Betreiber der Website Obelisk One.">
-  <meta name="theme-color" content="#121212">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ECEAE4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://obeliskone.app/impressum/">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/css/style.css?v=42b03520a033">
-  <script src="/assets/js/app.js?v=2415534bbf29" defer></script>
+  <script src="/assets/js/boot.js?v=064f3d758905"></script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=98e952172db1">
+  <script src="/assets/js/app.js?v=52eecc7e4fcc" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Zum Inhalt springen</a>
@@ -25,6 +28,14 @@
           <span class="link-label nav-open-full">Obelisk One öffnen</span>
           <span class="link-label nav-open-short">Öffnen</span>
         </a>
+        <button type="button" class="theme-toggle" aria-label="Design: System"
+          data-system-label="Design: System" data-light-label="Design: Hell" data-dark-label="Design: Dunkel" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <g data-icon="system"><rect x="3" y="4.5" width="18" height="12"></rect><path d="M12 16.5v3m-4 0h8"></path></g>
+            <g data-icon="light"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"></path></g>
+            <path data-icon="dark" d="M20.5 15A8.8 8.8 0 0 1 9 3.5 9 9 0 1 0 20.5 15Z"></path>
+          </svg>
+        </button>
       </nav>
     </header>
     <main id="content" class="section-inner document" tabindex="-1">

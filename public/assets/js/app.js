@@ -3,6 +3,32 @@ const hasMotion = root.classList.contains('has-motion');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const plan = document.querySelector('#plan');
 const languageLinks = document.querySelectorAll('.language-links a');
+const themeToggle = document.querySelector('.theme-toggle');
+
+if (themeToggle && typeof setObeliskTheme === 'function') {
+  const themes = ['system', 'light', 'dark'];
+
+  function updateThemeLabel(theme) {
+    const label = themeToggle.dataset[`${theme}Label`];
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.title = label;
+  }
+
+  updateThemeLabel(root.dataset.theme ?? 'system');
+  themeToggle.addEventListener('click', () => {
+    const current = themes.indexOf(root.dataset.theme ?? 'system');
+    const next = themes[(current + 1) % themes.length];
+    setObeliskTheme(next);
+    updateThemeLabel(next);
+
+    try {
+      localStorage.setItem(themeStorageKey, next);
+    } catch {
+      // The selected theme still applies to the current page.
+    }
+  });
+  themeToggle.hidden = false;
+}
 
 if (languageLinks.length) {
   function syncLanguageLinks() {
